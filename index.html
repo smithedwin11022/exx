@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>好看的电影网_热门剧集在线追更</title>
+    <meta name="description" content="好看的电影网，聚合海量热门剧集与经典老剧，每日同步更新，高清画质极速播放。涵盖古装权谋、都市甜宠、悬疑烧脑等多类型好剧，满足全家不同观影偏好。无需付费即点即看，畅享无忧追剧新体验，快来探索你的下一部心头好。">
+    <meta name="keywords" content="七七影院,免费观看电视剧,七七影院电视剧大全,在线追剧,高清剧集,热播电视剧,影视资讯,七七影视馆">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+    :root{
+        --primary:#6C5CE7;--primary-light:#8B7FEB;--accent:#00D2A0;--bg:#0A0E27;--bg2:#121735;
+        --card-bg:rgba(255,255,255,.06);--border:rgba(255,255,255,.1);--text:#EAECF5;--sub:#9BA3B5;
+        --radius-lg:24px;--radius-pill:70px
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:17px;line-height:1.9;overflow-x:hidden}
+    .container{max-width:1200px;margin:0 auto;padding:0 24px}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%}
+    /* 导航栏 */
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(10,14,39,.88);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+    .nav-logo{display:flex;align-items:center;gap:12px}
+    .nav-logo .logo-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .nav-logo .logo-icon svg{width:24px;height:24px;stroke:#fff}
+    .nav-logo .logo-text{font-size:20px;font-weight:800;letter-spacing:1px;color:#fff}
+    .nav-menu{display:flex;gap:36px}
+    .nav-menu a{font-size:15px;font-weight:500;color:var(--sub);transition:color .3s;position:relative}
+    .nav-menu a:hover,.nav-menu a.active{color:var(--accent)}
+    .nav-menu a.active:after{content:'';position:absolute;left:0;bottom:-6px;width:100%;height:2px;background:var(--accent);border-radius:2px}
+    /* 进度条 */
+    .scroll-progress{position:fixed;top:64px;left:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));z-index:999;width:0;transition:width .1s}
+    /* Banner */
+    .banner{min-height:600px;height:65vh;background:linear-gradient(135deg,#0A0E27 0%,#1A103C 50%,#0D2B27 100%);display:flex;align-items:center;position:relative;overflow:hidden;padding-top:64px}
+    .banner .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;animation:floatOrb 8s ease-in-out infinite}
+    .banner .orb:first-child{width:300px;height:300px;background:var(--primary);top:10%;left:5%}
+    .banner .orb:nth-child(2){width:200px;height:200px;background:var(--accent);bottom:10%;right:15%;animation-delay:3s}
+    .banner .orb:last-child{width:150px;height:150px;background:#FF6B6B;bottom:20%;left:40%;animation-delay:5s}
+    @keyframes floatOrb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-15px) scale(1.05)}}
+    .banner .particle-layer{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+    .banner .particle-layer span{position:absolute;width:4px;height:4px;background:#fff;border-radius:50%;opacity:.3;animation:particleFloat 6s infinite}
+    .banner .particle-layer span:nth-child(1){top:20%;left:10%;animation-delay:0s}
+    .banner .particle-layer span:nth-child(2){top:60%;left:30%;animation-delay:2s}
+    .banner .particle-layer span:nth-child(3){top:30%;right:25%;animation-delay:1s}
+    .banner .particle-layer span:nth-child(4){bottom:30%;right:10%;animation-delay:4s}
+    .banner .particle-layer span:nth-child(5){top:50%;right:50%;animation-delay:3s}
+    @keyframes particleFloat{0%,100%{transform:translateY(0);opacity:.2}50%{transform:translateY(-30px);opacity:.6}}
+    .banner-content{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:60px;position:relative;z-index:2;width:100%}
+    .banner-left{flex:1}
+    .banner-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);color:#1A103C;padding:8px 18px;border-radius:40px;font-size:14px;font-weight:600;box-shadow:0 4px 15px rgba(0,0,0,.15)}
+    .banner-tag i{color:var(--primary);font-size:12px}
+    .banner-left h1{font-size:44px;font-weight:900;color:#fff;margin:20px 0 14px;line-height:1.3;letter-spacing:1px}
+    .banner-desc{color:#B8BFD4;font-size:16px;line-height:1.9;margin-bottom:20px;max-width:480px}
+    .banner-tags{display:flex;gap:12px;margin-bottom:28px;flex-wrap:wrap}
+    .banner-tags span{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);color:#DCE1F0;padding:6px 16px;border-radius:30px;font-size:13px}
+    .banner-btns{display:flex;gap:16px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 32px;border-radius:50px;font-size:15px;font-weight:700;transition:all .3s;border:none;cursor:pointer}
+    .btn-primary{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;box-shadow:0 4px 20px rgba(108,92,231,.4)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(108,92,231,.6)}
+    .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+    .btn-ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,.18)}
+    .banner-right{flex:1;max-width:520px}
+    .pc-window{background:#11162E;border:2px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden;animation:windowFloat 6s ease-in-out infinite}
+    @keyframes windowFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    .win-bar{display:flex;align-items:center;gap:8px;padding:14px 20px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.05)}
+    .win-bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
+    .win-bar i:nth-child(1){background:#FF5F57}
+    .win-bar i:nth-child(2){background:#FEBC2E}
+    .win-bar i:nth-child(3){background:#28C840}
+    .win-bar .win-address{flex:1;margin-left:12px;background:rgba(255,255,255,.06);border-radius:6px;padding:4px 14px;font-size:12px;color:var(--sub)}
+    .win-body{display:flex;padding:24px;gap:20px}
+    .win-app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:80px;flex-shrink:0}
+    .win-app .app-icon{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:24px}
+    .win-app span{font-size:12px;color:var(--sub);text-align:center}
+    .win-gauge{flex:1;display:flex;align-items:center;justify-content:center}
+    .gauge-svg{width:130px;height:130px;transform:rotate(-90deg)}
+    .gauge-svg circle{fill:none;stroke-width:8;stroke-linecap:round}
+    .gauge-bg{stroke:rgba(255,255,255,.08)}
+    .gauge-val{stroke:url(#gaugeGrad);stroke-dasharray:314;stroke-dashoffset:78;transition:stroke-dashoffset 1s ease}
+    .gauge-center{position:absolute;text-align:center}
+    .gauge-center .val{font-size:28px;font-weight:900;color:#fff}
+    .gauge-center .label{font-size:11px;color:var(--sub)}
+    .gauge-wrap{position:relative;display:flex;align-items:center;justify-content:center}
+    .win-stats{width:110px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+    .win-stat{text-align:center;padding:10px 6px;background:rgba(255,255,255,.05);border-radius:12px}
+    .win-stat b{display:block;font-size:18px;color:var(--accent);font-weight:800}
+    .win-stat span{font-size:11px;color:var(--sub)}
+    /* 通用模块 */
+    .module{padding:90px 0}
+    .module-title{text-align:center;margin-bottom:18px;font-size:36px;font-weight:900;letter-spacing:1px;color:#fff}
+    .module-sub{text-align:center;color:var(--sub);font-size:16px;margin-bottom:20px}
+    .divider{width:48px;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));margin:0 auto 50px;border-radius:3px;border:none}
+    /* 核心优势 */
+    .advantage-wrapper{background:linear-gradient(180deg,#0A0E27,#101736);position:relative}
+    .advantage-wrapper::before{content:'';position:absolute;top:0;left:0;right:0;height:200px;background:radial-gradient(ellipse at 30% 20%,rgba(108,92,231,.2),go to transparent);pointer-events:none}
+    .adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+    .adv-card{background:var(--card-bg);border:1px solid var(--border);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:var(--radius-pill);padding:44px 36px;text-align:center;transition:all .4s ease}
+    .adv-card:hover{transform:translateY(-8px);border-color:rgba(108,92,231,.5);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+    .adv-icon{width:70px;height:70px;border-radius:24px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;margin:0 auto 22px;font-size:28px;color:#fff}
+    .adv-card h3{font-size:19px;font-weight:800;margin-bottom:12px;color:#fff}
+    .adv-card p{color:var(--sub);font-size:15px;line-height:1.8}
+    /* 精选视频 */
+    .video-section{background:#0D122E}
+    .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+    .video-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:all .4s ease}
+    .video-card:hover{transform:translateY(-8px);border-color:rgba(0,210,160,.5);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+    .video-thumbnail{position:relative;height:180px;border-radius:var(--radius-lg) var(--radius-lg) 0 0;overflow:hidden}
+    .video-thumbnail .cat-tag{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.6);backdrop-filter:blur(10px);color:#fff;padding:5px 14px;border-radius:20px;font-size:12px;display:flex;align-items:center;gap:6px}
+    .video-thumbnail .play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;background:rgba(255,255,255,.25);backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;transition:all .4s}
+    .video-card:hover .play-btn{background:rgba(255,255,255,.4);transform:translate(-50%,-50%) scale(1.1)}
+    .video-thumbnail .duration{position:absolute;bottom:12px;right:14px;background:rgba(0,0,0,.75);color:#fff;padding:3px 10px;border-radius:20px;font-size:12px}
+    .video-info{padding:20px}
+    .video-title{font-size:17px;font-weight:700;color:#fff;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .video-desc{color:var(--sub);font-size:14px;line-height:1.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:14px}
+    .video-meta{display:flex;gap:18px;margin-bottom:14px}
+    .video-meta span{font-size:13px;color:var(--sub)}
+    .video-meta i{margin-right:5px;color:var(--accent)}
+    .video-tags{display:flex;gap:8px;flex-wrap:wrap}
+    .video-tags .tag{background:rgba(255,255,255,.08);color:var(--sub);padding:4px 12px;border-radius:20px;font-size:12px}
+    .video-tags .tag-video{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600}
+    /* 资讯 */
+    .news-section{background:#0D122E}
+    .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;grid-auto-rows:1fr}
+    .news-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;display:flex;flex-direction:column;min-height:280px;transition:all .4s ease}
+    .news-card:hover{transform:translateY(-6px);border-color:var(--primary);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+    .news-date{font-size:13px;color:var(--primary-light);margin-bottom:12px}
+    .news-title{font-size:17px;font-weight:700;color:#fff;margin-bottom:10px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:51px}
+    .news-excerpt{color:var(--sub);font-size:14px;line-height:1.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1;margin-bottom:16px}
+    .news-link{color:var(--accent);font-size:14px;font-weight:600;margin-top:auto;display:inline-flex;align-items:center;gap:6px;transition:color .3s}
+    .news-link:hover{color:#fff}
+    /* FAQ */
+    .faq-section{background:#0A0E27}
+    .faq-list{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+    .faq-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:0;overflow:hidden;transition:all .4s ease}
+    .faq-card:hover{transform:translateY(-3px);border-color:rgba(108,92,231,.5)}
+    .faq-question{display:flex;align-items:center;gap:16px;padding:24px 28px;cursor:pointer;user-select:none;font-weight:700;font-size:17px;color:var(--text);transition:all .3s}
+    .faq-question i{color:var(--primary);font-size:18px;flex-shrink:0}
+    .faq-question .faq-icon{width:28px;text-align:center}
+    .faq-arrow{margin-left:auto;transition:transform .4s;color:var(--sub)}
+    .faq-card.active .faq-arrow{transform:rotate(180deg);color:var(--accent)}
+    .faq-answer{max-height:0;overflow:hidden;transition:max-height .5s ease;padding:0 28px}
+    .faq-card.active .faq-answer{max-height:1000px;padding:0 28px 24px}
+    .faq-answer p{color:var(--sub);font-size:15px;line-height:1.9;padding:8px 0 0 46px;position:relative}
+    .faq-answer p:before{content:'▸';color:var(--accent);position:absolute;left:24px}
+    /* 评论 */
+    .comment-section{background:#0D122E}
+    .comment-wrap{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);display:flex;gap:0;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+    .comment-form-area{padding:32px;border-right:1px solid var(--border);width:360px;flex-shrink:0;background:rgba(255,255,255,.02)}
+    .comment-form-area h3{font-size:20px;font-weight:800;margin-bottom:24px;color:#fff}
+    .comment-form-area input,.comment-form-area textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 18px;color:#fff;font-size:15px;margin-bottom:16px;font-family:inherit;resize:vertical}
+    .comment-form-area input::placeholder,.comment-form-area textarea::placeholder{color:#6B7191}
+    .comment-form-area textarea{min-height:120px}
+    .comment-submit{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;border:none;border-radius:50px;padding:12px 30px;font-size:15px;font-weight:700;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px}
+    .comment-submit:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(108,92,231,.4)}
+    .comment-list{flex:1;padding:32px;max-height:600px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
+    .comment-list::-webkit-scrollbar{width:5px}
+    .comment-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:10px}
+    .comment-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.05);border-radius:18px;padding:20px;margin-bottom:16px}
+    .comment-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+    .comment-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+    .comment-nick{font-size:14px;font-weight:600;color:#fff}
+    .comment-time{margin-left:auto;font-size:12px;color:#6B7191}
+    .comment-tag{display:inline-flex;align-items:center;gap:4px;background:rgba(108,92,231,.15);color:var(--primary-light);padding:3px 10px;border-radius:15px;font-size:11px;margin-bottom:10px}
+    .comment-tag i{font-size:10px}
+    .comment-body{font-size:14px;line-height:1.8;color:#C5C9DC;margin-bottom:14px}
+    .comment-actions{display:flex;align-items:center;gap:24px;font-size:13px;color:#6B7191}
+    .comment-actions span{cursor:pointer;transition:color .3s}
+    .comment-actions span:hover{color:var(--accent)}
+    .comment-actions i{margin-right:4px}
+    .comment-more-hint{text-align:center;padding:20px 0 0;color:#6B7191;font-size:14px}
+    /* 页脚 */
+    .footer{background:#080C1F;padding:50px 0 30px;border-top:1px solid rgba(255,255,255,.04)}
+    .footer-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+    .footer-copy{color:#4A5072;font-size:14px}
+    .footer-links{display:flex;gap:24px}
+    .footer-links a{color:#4A5072;font-size:14px;transition:color .3s}
+    .footer-links a:hover{color:var(--accent)}
+    /* 响应式 */
+    @media(max-width:980px){
+        .banner-content{flex-direction:column;gap:40px;padding-top:40px;text-align:center}
+        .banner-left{display:flex;flex-direction:column;align-items:center}
+        .banner-desc{text-align:center}
+        .banner-right{max-width:100%}
+        .adv-grid,.video-grid,.news-grid{grid-template-columns:repeat(2,1fr)}
+        .comment-wrap{flex-direction:column}
+        .comment-form-area{width:100%;border-right:none;border-bottom:1px solid var(--border)}
+        .nav-menu{display:none}
+    }
+    @media(max-width:640px){
+        body{font-size:16px}
+        .module{padding:60px 0}
+        .module-title{font-size:26px}
+        .adv-grid,.video-grid,.news-grid{grid-template-columns:1fr}
+        .banner-left h1{font-size:30px}
+        .banner-btns{flex-direction:column;align-items:center}
+        .win-stats{display:none}
+        .win-body{justify-content:center}
+        .footer-inner{flex-direction:column;text-align:center}
+    }
+    @media(prefers-reduced-motion:no-preference){
+        .module{animation:pageIn .8s ease}
+        @keyframes pageIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+    }
+</style>
+</head>
+<body>
+<!-- ========== 固定导航栏 ========== -->
+<nav class="navbar">
+    <div class="nav-inner">
+        <div class="nav-logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 6h18M3 12h18M3 18h12"/>
+                </svg>
+            </div>
+            <span class="logo-text">七七影院</span>
+        </div>
+        <div class="nav-menu">
+            <a href="#" class="active">首页</a>
+            <a href="#section-advantage">核心优势</a>
+            <a href="#section-video">精选视频</a>
+            <a href="#section-news">相关资讯</a>
+            <a href="#section-faq">常见问题</a>
+            <a href="#section-comment">留言</a>
+        </div>
+    </div>
+    <div class="scroll-progress" id="scrollBar"></div>
+</nav>
+<!-- ========== 首屏 Banner ========== -->
+<section class="banner" id="banner">
+    <div class="orb"></div><div class="orb"></div><div class="orb"></div>
+    <div class="particle-layer"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="banner-content">
+        <div class="banner-left">
+            <div class="banner-tag"><i class="fa-solid fa-arrow-right"></i>热门剧集每日更新</div>
+            <h1>好看的电影网</h1>
+            <p class="banner-desc">高品质剧集在线观看，最全资源库实时同步，无需充值即点即播，畅享极致追剧体验。</p>
+            <div class="banner-tags">
+                <span>高清画质</span><span>无广告</span><span>极速秒播</span><span>全终端同步</span>
+            </div>
+            <div class="banner-btns">
+                <a href="#section-video" class="btn btn-primary"><i class="fa-solid fa-play"></i>立即观影</a>
+                <a href="#section-advantage" class="btn btn-ghost">浏览剧集</a>
+            </div>
+        </div>
+        <div class="banner-right">
+            <div class="pc-window">
+                <div class="win-bar">
+                    <i></i><i></i><i></i>
+                    <span class="win-address">https://www.7777film.com</span>
+                </div>
+                <div class="win-body">
+                    <div class="win-app">
+                        <div class="app-icon"><i class="fa-solid fa-clapperboard"></i></div>
+                        <span>七七影视</span>
+                    </div>
+                    <div class="win-gauge">
+                        <div class="gauge-wrap">
+                            <svg class="gauge-svg" viewBox="0 0 120 120">
+                                <defs><linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#6C5CE7"/><stop offset="100%" style="stop-color:#00D2A0"/></linearGradient></defs>
+                                <circle class="gauge-bg" cx="60" cy="60" r="50"/>
+                                <circle class="gauge-val" cx="60" cy="60" r="50"/>
+                            </svg>
+                            <div class="gauge-center"><div class="val">78%</div><div class="label">资源更新</div></div>
+                        </div>
+                    </div>
+                    <div class="win-stats">
+                        <div class="win-stat"><b>12w+</b><span>剧集总量</span></div>
+                        <div class="win-stat"><b>24h</b><span>极速上新</span></div>
+                        <div class="win-stat"><b>98%</b><span>好评如潮</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ========== 核心优势 ========== -->
+<section class="module" id="section-advantage">
+    <div class="advantage-wrapper" style="border-radius:0">
+        <div class="container">
+            <h2 class="module-title">为什么选择七七影院</h2>
+            <p class="module-sub">六大核心优势，只为给你更极致的观影体验</p>
+            <hr class="divider">
+            <div class="adv-grid">
+                <div class="adv-card">
+                    <div class="adv-icon"><i class="fa-solid fa-film"></i></div>
+                    <h3>海量剧集资源</h3>
+                    <p>聚合全网主流热门剧集与经典老剧，覆盖各大视频平台高分佳作，一站式追完全年好剧。</p>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-icon"><i class="fa-solid fa-circle-rays"></i></div>
+                    <h3>高清画质播放</h3>
+                    <p>1080P超清画质，智能码率切换，弱网也能流畅播放，带来沉浸式视觉体验。</p>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-icon"><i class="fa-solid fa-expand"></i></div>
+                    <h3>全终端适配</h3>
+                    <p>PC/平板/手机多端同步，无论在哪都能继续你的追剧进度，不遗漏每一帧精彩。</p>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-icon"><i class="fa-solid fa-brain"></i></div>
+                    <h3>智能推荐引擎</h3>
+                    <p>根据你的观看习惯与偏好精准推荐，每次打开都有新发现，告别选择困难症。</p>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>极速上新同步</h3>
+                    <p>热剧更新第一时间同步上线，无需漫长等待，与剧迷朋友同步追更不掉队。</p>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>纯净观影空间</h3>
+                    <p>无弹窗广告、无多余打扰，沉浸专注于剧情本身，回归最初追剧的快乐。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ========== 精选视频 ========== -->
+<section class="module video-section" id="section-video">
+    <div class="container">
+        <h2 class="module-title">🔥 精选热播 <span style="color:var(--accent)">好剧推荐</span></h2>
+        <p class="module-sub">本周最值得追的六部口碑剧集，错过悔一年</p>
+        <div class="video-grid" style="grid-template-columns:repeat(3,1fr);gap:30px">
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#4B1979,#7B2FBE)">
+                    <span class="cat-tag"><i class="fa-solid fa-tag"></i>古装权谋</span>
+                    <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                    <span class="video-duration">45分钟</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">长风渡</h3>
+                    <p class="video-desc">顾九思与柳玉茹从夫妻误会到生死相依的成长故事。</p>
+                    <div class="video-meta"><span><i class="fa-solid fa-eye"></i>2.4亿</span><span><i class="fa-solid fa-thumbs-up"></i>156万</span></div>
+                    <div class="video-tags"><span class="tag-video">热播榜TOP1</span><span class="tag">古装</span><span class="tag">爱情</span></div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#0F3460,#1A5F9E)">
+                    <span class="cat-tag"><i class="fa-solid fa-tag"></i>科幻悬疑</span>
+                    <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                    <span class="video-duration">50分钟</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">三体</h3>
+                    <p class="video-desc">刘慈欣科幻巨著影视化，呈现宏大宇宙文明对决。</p>
+                    <div class="video-meta"><span><i class="fa-solid fa-eye"></i>1.8亿</span><span><i class="fa-solid fa-thumbs-up"></i>98万</span></div>
+                    <div class="video-tags"><span class="tag-video">科幻力作</span><span class="tag">悬疑</span><span class="tag">IP改编</span></div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#3E2C1C,#8B6B43)">
+                    <span class="cat-tag"><i class="fa-solid fa-tag"></i>悬疑犯罪</span>
+                    <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                    <span class="video-duration">47分钟</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">漫长的季节</h3>
+                    <p class="video-desc">三条时间线交叉叙事，一场跨越二十年的悬案真相。</p>
+                    <div class="video-meta"><span><i class="fa-solid fa-eye"></i>9.4亿</span><span><i class="fa-solid fa-thumbs-up"></i>228万</span></div>
+                    <div class="video-tags"><span class="tag-video">年度最佳</span><span class="tag">悬疑</span><span class="tag">口碑爆款</span></div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#2D6A4F,#74C69D)">
+                    <span class="cat-tag"><i class="fa-solid fa-tag"></i>都市爱情</span>
+                    <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                    <span class="video-duration">42分钟</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">去有风的地方</h3>
+                    <p class="video-desc">云南大理治愈之旅，寻找人生新方向的故事。</p>
+                    <div class="video-meta"><span><i class="fa-solid fa-eye"></i>7.2亿</span><span><i class="fa-solid fa-thumbs-up"></i>113万</span></div>
+                    <div class="video-tags"><span class="tag-video">疗愈首选</span><span class="tag">田园</span><span class="tag">生活</span></div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#6B2B2B,#C04747)">
+                    <span class="cat-tag"><i class="fa-solid fa-tag"></i>古装传奇</span>
+                    <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                    <span class="video-duration">46分钟</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">梦华录</h3>
+                    <p class="video-desc">赵盼儿三姐妹汴京开店，展现宋代市井风华。</p>
+                    <div class="video-meta"><span><i class="fa-solid fa-eye"></i>3.1亿</span><span><i class="fa-solid fa-thumbs-up"></i>176万</span></div>
+                    <div class="video-tags"><span class="tag-video">高分古装</span><span class="tag">女性</span><span class="tag">非遗文化</span></div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#1C1C1C,#444)">
+                    <span class="cat-tag"><i class="fa-solid fa-tag"></i>动作犯罪</span>
+                    <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                    <span class="video-duration">48分钟</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">狂飙</h3>
+                    <p class="video-desc">安欣与高启强跨越二十年的正邪博弈大戏。</p>
+                    <div class="video-meta"><span><i class="fa-solid fa-eye"></i>6.8亿</span><span><i class="fa-solid fa-thumbs-up"></i>198万</span></div>
+                    <div class="video-tags"><span class="tag-video">现象级爆款</span><span class="tag">扫黑除恶</span><span class="tag">群像</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ========== 相关资讯 ========== -->
+<section class="module news-section" id="section-news">
+    <div class="container">
+        <h2 class="module-title">相关资讯</h2>
+        <p class="module-sub">追踪影视行业前沿动态，掌握第一手剧集消息</p>
+        <hr class="divider">
+        <div class="news-grid" id="newsGrid">
+            <div class="news-card"><span class="news-date" data-days="2"></span><h3 class="news-title">《长风渡》播放量破10亿</h3><p class="news-excerpt">根据猫眼专业版数据显示，该剧上线两周全网播放量累计突破10亿大关。</p><a href="#" class="news-link">查看详情 →</a></div>
+            <div class="news-card"><span class="news-date" data-days="8"></span><h3 class="news-title">《梦华录》取景地走红带动文旅</h3><p class="news-excerpt">襄阳唐城影视基地游客量环比增长近2倍。</p><a href="#" class="news-link">查看详情 →</a></div>
+            <div class="news-card"><span class="news-date" data-days="15"></span><h3 class="news-title">《漫长的季节》导演辛爽专访</h3><p class="news-excerpt">辛爽透露创作幕后，三条时间线如何设计得清晰不乱。</p><a href="#" class="news-link">查看详情 →</a></div>
+            <div class="news-card"><span class="news-date" data-days="23"></span><h3 class="news-title">2026年最期待电视剧榜单出炉</h3><p class="news-excerpt">《三体2》《繁花2》等入选年度最受期待剧集TOP10。</p><a href="#" class="news-link">查看详情 →</a></div>
+            <div class="news-card"><span class="news-date" data-days="35"></span><h3 class="news-title">《三体》第二季官宣启动</h3><p class="news-excerpt">腾讯视频正式官宣《三体II：黑暗森林》进入筹备阶段。</p><a href="#" class="news-link">查看详情 →</a></div>
+            <div class="news-card"><span class="news-date" data-days="48"></span><h3 class="news-title">暑期档剧集排播策略新变化</h3><p class="news-excerpt">各大平台打破周更惯例，多部头部大剧采取日更模式。 </p><a href="#" class="news-link">查看详情 →</a></div>
+        </div>
+    </div>
+</section>
+<!-- ========== 常见问题 FAQ ========== -->
+<section class="module faq-section" id="section-faq">
+    <div class="container">
+        <h2 class="module-title">追剧常见问题</h2>
+        <p class="module-sub">深入解析当下热门影视作品的幕后知识与趣味细节</p>
+        <div class="faq-list" id="faqList">
+            <div class="faq-card active">
+                <div class="faq-question">
+                    <span class="faq-icon"><i class="fa-solid fa-masks-theater"></i></span>
+                    <span>《狂飙》中安欣与高启强的人物设计有何深意？</span>
+                    <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>安欣代表制度层面的正义坚守，高启强则呈现底层小人物在欲望中迷失的曲线。</p>
+                    <p>两人从相识、互助到对立，映射了社会转型期人性的复杂性和不同选择。</p>
+                    <p>导演刻意打破警匪角色脸谱化，让安欣的执着与高启强的世故形成强烈反差。</p>
+                    <p>张译与张颂文的表演细节极大丰富了人物，如高启强每次吃猪脚饭的镜头都暗示着身份焦虑。</p>
+                    <p>这段正邪对决成为2023年国产犯罪剧最具代表性的角色弧光，也是扫黑除恶题材的一次艺术升华。</p>
+                </div>
+            </div>
+            <div class="faq-card">
+                <div class="faq-question">
+                    <span class="faq-icon"><i class="fa-solid fa-clock"></i></span>
+                    <span>《漫长的季节》为何采用三条时间线叙事？</span>
+                    <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>1997年、1998年与2016年三条线并行，让案件真相在不同时空碰撞中自然浮现。</p>
+                    <p>这种结构打破了传统悬疑剧线性破案的套路，转而通过角色命运串联碎片。</p>
+                    <p>导演辛爽用色调、服装、音乐区分时期，让观众在跳转中依然能快速定位。</p>
+                    <p>三线最终汇聚于2016年王响的追查，完成了情感与悬疑的双重闭环。</p>
+                    <p>该剧也凭借这个叙事设计获得白玉兰奖最佳导演提名，是国产悬疑剧一次成功的类型升级。</p>
+                </div>
+            </div>
+            <div class="faq-card">
+                <div class="faq-question">
+                    <span class="faq-icon"><i class="fa-solid fa-crown"></i></span>
+                    <span>87版《红楼梦》在选角方面有什么幕后故事？</span>
+                    <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>剧组历时一年在全国范围内海选演员，并非只从专业演员中选。</p>
+                    <p>欧阳奋强原是成都的川剧演员，因气质与贾宝玉贴近被导演王扶林看中。</p>
+                    <p>陈晓旭通过自荐信与照片进入剧组，她一首《柳絮》诗打动了导演。</p>
+                    <p>邓婕原本差点因个头矮被淘汰，但凭借王熙凤泼辣的眼神戏征服了评委。</p>
+                    <p>剧组还专门开办了两期培训，让演员们学习琴棋书画与古代礼仪，这种匠人精神造就了这部神作。</p>
+                </div>
+            </div>
+            <div class="faq-card">
+                <div class="faq-question">
+                    <span class="faq-icon"><i class="fa-solid fa-meteor"></i></span>
+                    <span>《三体》电视剧在还原科幻场景时遇到哪些挑战？</span>
+                    <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>剧集聘请了数位天体物理学家担任科学顾问，确保每一句科学台词都经得起推敲。</p>
+                    <p>“古筝行动”是整个拍摄中最复杂的一场戏，剧组用实拍+CG合成反复打磨数月。</p>
+                    <p>三体游戏世界的视觉风格经历了四轮推翻重做，最终选择了复古科幻与东方美学的结合路线。</p>
+                    <p>为呈现红岸基地的真实感，美术组在横店搭建了占地2000平方米的实景基地。</p>
+                    <p>整个项目筹备了近五年，后期特效镜头超过2000个，堪称国产科幻剧的新标杆。</p>
+                </div>
+            </div>
+            <div class="faq-card">
+                <div class="faq-question">
+                    <span class="faq-icon"><i class="fa-solid fa-leaf"></i></span>
+                    <span>《梦华录》中赵盼儿的茶艺表演有历史原型吗？</span>
+                    <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>赵盼儿的“茶百戏”源自宋代真实的茶艺绝技，即在茶汤表面作画。</p>
+                    <p>剧组专门请来非遗“茶百戏”唯一传承人章志峰担任技术顾问。</p>
+                    <p>剧中点茶所用的器具、手法均参考了《茶录》《大观茶论》等宋代典籍。</p>
+                    <p>茶坊的场景设计借鉴了南宋刘松年的《撵茶图》，力求还原宋代坊市风貌。</p>
+                    <p>开播后“茶百戏”相关话题阅读量破3亿，带动了非遗文化的全民关注。</p>
+                </div>
+            </div>
+            <div class="faq-card">
+                <div class="faq-question">
+                    <span class="faq-icon"><i class="fa-solid fa-mountain-sun"></i></span>
+                    <span>《去有风的地方》为何选在大理拍摄？</span>
+                    <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>大理的苍山洱海、喜洲古镇与沙溪古镇营造出远离尘嚣的治愈氛围，与剧集主旨高度契合。</p>
+                    <p>导演丁梓光希望用实景取代棚拍，让画面的每一帧都呈现真实的风土人情。</p>
+                    <p>剧组在大理拍摄了117天，深入挖掘当地扎染、乳扇等非遗元素。</p>
+                    <p>刘亦菲饰演的许红豆走进大理谢之遥的小院，灵感来自大理真实民宿“凤阳邑村”。</p>
+                    <p>该剧播出后带动大理旅游热度环比上涨200%，被赞为“一部剧带火一座城”的新范本。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ========== 评论留言 ========== -->
+<section class="module comment-section" id="section-comment">
+    <div class="container">
+        <h2 class="module-title">剧迷留言墙</h2>
+        <p class="module-sub">分享你的追剧心得，与百万剧迷一起交流</p>
+        <hr class="divider">
+        <div class="comment-wrap">
+            <div class="comment-form-area">
+                <h3><i class="fa-solid fa-pen-nib"></i> 发布留言</h3>
+                <input type="text" placeholder="你的昵称" maxlength="20">
+                <textarea placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+                <button class="comment-submit"><i class="fa-solid fa-arrow-up"></i>发布留言</button>
+            </div>
+            <div class="comment-list" id="commentList">
+                <div class="comment-more-hint" style="padding:10px 0 20px;text-align:center;color:#6B7191;font-size:13px"><i class="fa-solid fa-chevron-down"></i> 向下滑动查看更多留言</div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ========== 页脚 ========== -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-copy">© 2026 七七影院 · 所有视频仅供学习交流使用</div>
+        <div class="footer-links">
+            <a href="#">关于我们</a>
+            <a href="#">免责声明</a>
+            <a href="#">联系方式</a>
+            <a href="#">隐私政策</a>
+        </div>
+    </div>
+</footer>
+<script>
+// 滚动进度条
+window.addEventListener('scroll', function() {
+    var st = document.documentElement.scrollTop;
+    var sh = document.documentElement.scrollHeight - window.innerHeight;
+    if (sh > 0) {
+        document.getElementById('scrollBar').style.width = (st / sh * 100) + '%';
+    }
+});
+// FAQ 手风琴交互
+document.querySelectorAll('.faq-card').forEach(function(card) {
+    var q = card.querySelector('.faq-question');
+    q.addEventListener('click', function() {
+        var isActive = card.classList.contains('active');
+        document.querySelectorAll('.faq-card').forEach(function(c) { c.classList.remove('active'); });
+        if (!isActive) card.classList.add('active');
+    });
+});
+// 资讯日期动态生成（近90天）
+(function() {
+    var now = new Date();
+    var dateEls = document.querySelectorAll('.news-date');
+    dateEls.forEach(function(el) {
+        var d = parseInt(el.getAttribute('data-days'), 10);
+        if (!isNaN(d)) {
+            var dt = new Date(now.getTime() - d * 24 * 60 * 60 * 1000);
+            el.textContent = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+        }
+    });
+})();
+// 生成50条评论数据（近30天时间戳，降序排列）
+(function() {
+    var comments = [
+        {n:"追剧小迷妹",c:"《长风渡》今晚更新太给力了吧！顾九思婚礼那段演技炸裂，等下周好煎熬啊！",t:"热议",p:328,r:23},
+        {n:"剧荒小王子",c:"已经三刷漫长的季节了，每次看都能发现新的细节，导演太会埋伏笔了",t:"好评",p:512,r:45},
+        {n:"果冻君",c:"七七影院的1080p真的清晰，之前在其他站看眼睛都要瞎了，这里观感太舒服了",t:"热门",p:189,r:12},
+        {n:"糖糖爱追剧",c:"梦华录刘亦菲也太美了吧！茶百戏那段简直神还原，涨知识了！",t:"讨论",p:876,r:23},
+        {n:"影迷老张",c:"三体的古筝行动拍得真震撼，等这个镜头等了三年值了！",t:"精彩",p:1024,r:56},
+        {n:"深夜刷剧人",c:"发现一个宝藏站，资源全还没广告，已经推荐给室友了哈哈",t:"好评",p:76,r:5},
+        {n:"宝儿姐",c:"去有风的地方看完立刻定了去大理的机票，许红豆的小院也太治愈了吧",t:"热议",p:654,r:34},
+        {n:"资深剧评人",c:"狂飙最后两集看完心里五味杂陈，高启强这个角色真的让人又恨又怜",t:"观点",p:233,r:18},
+        {n:"爱磕CP的喵",c:"顾九思和柳玉茹真的太好磕了，导演快更新啊！我要看婚后日常！",t:"催更",p:789,r:67},
+        {n:"老电影爱好者",c:"居然连87版红楼梦都有，画质修复得不错，爷青回啊",t:"好评",p:345,r:21},
+        {n:"剧集收藏家",c:"七七影院的分类做得很清晰，找老剧很方便，希望以后能加一个年代筛选",t:"建议",p:98,r:7},
+        {n:"路人甲看剧",c:"长风渡前几集节奏有点快，但后面渐入佳境，白敬亭演技有进步",t:"理性",p:67,r:4},
+        {n:"动漫迷卡卡",c:"希望多上一些国漫高清资源，斗罗大陆、凡人修仙传之类的",t:"建议",p:154,r:11},
+        {n:"吃瓜群众乙",c:"梦华录里的宋代点心看着太有食欲了，求同款美食教程！",t:"讨论",p:421,r:35},
+        {n:"追剧狂魔阿伟",c:"一周追完狂飙+漫长的季节+三体，七七影院把我喂得太饱了！",t:"精彩",p:367,r:15},
+        {n:"玄学少女",c:"漫长的季节的配乐也太好听了，每次到关键的旋律一响起就起鸡皮疙瘩",t:"好评",p:256,r:17},
+        {n:"理性剧迷",c:"三体电视剧能拍到这种程度确实不容易了，虽然做了很多改编但精神内核保留了",t:"理性",p:177,r:14},
+        {n:"网速救星",c:"在七七影院看4k完全不卡，自动切换清晰度这点很智能，赞！",t:"好评",p:65,r:3},
+        {n:"新剧情报员",c:"据说明天长风渡要加更两集，七七应该会同步更新的吧？期待！",t:"催更",p:891,r:45},
+        {n:"夜猫子看剧",c:"凌晨两点刷完大结局，只能说编剧太狠了，高启强最后看安欣的眼神……",t:"观点",p:445,r:32},
+        {n:"影视考据党",c:"梦华录的服饰造型参考了大量宋代传世画作，可以说非常用心了",t:"精彩",p:297,r:19},
+        {n:"泡面爱好者",c:"一边吃宵夜一边用手机在七七看剧，小屏幕居然也很清晰，优化不错",t:"好评",p:134,r:8},
+        {n:"追剧太难了",c:"长风渡断更的日子只能去看幕后花絮了，官方快放出DVD版啊",t:"催更",p:623,r:29},
+        {n:"文艺青年",c:"去有风的地方里那句，时间就是用来浪费的，太治愈了，真想去大理躺平一年",t:"热议",p:702,r:41},
+        {n:"视觉控",c:"七七影院的深海蓝界面看起来太舒服了，夜里追剧不刺眼，比其它站强太多",t:"好评",p:88,r:6},
+        {n:"悬疑推理迷",c:"罗辑的演员最终官宣时我悬着的心终于放下了，期待三体2早日开机",t:"讨论",p:387,r:26},
+        {n:"弹幕爱好者",c:"希望七七也能加个弹幕功能，一个人追剧总觉得少了点什么",t:"建议",p:163,r:9},
+        {n:"古装剧达人",c:"梦华录和长风渡让我对国产古装剧重拾信心，剧本扎实不糊弄观众",t:"观点",p:276,r:13},
+        {n:"佛系追剧",c:"不追更不着急，等长风渡完结了一口气看完，感谢七七让我囤剧自由",t:"好评",p:342,r:20},
+        {n:"细节控",c:"漫长的季节里王阳手上的表、出租车里的挂件，这些道具都有深层含义吧",t:"讨论",p:514,r:37},
+        {n:"电视剧原著党",c:"三体电视剧对原著有删减，但我认为改得合理，毕竟影视语言和文字不一样",t:"理性",p:229,r:12},
+        {n:"北漂一族",c:"异乡漂泊看到去有风的地方真的哭了，原来我缺的是像许红豆一样停下来的一颗心",t:"热议",p:468,r:28},
+        {n:"高清党",c:"七七影院能记住我的播放进度，换设备也不怕，这个功能太贴心了！",t:"好评",p:197,r:11},
+        {n:"清宫剧迷",c:"听说甄嬛传的4k修复版也要上了，希望能快点在七七看到",t:"催更",p:285,r:16},
+        {n:"影评人小周",c:"狂飙这部剧的社会学意义值得写一篇长文，它是当下最硬核的现实主义剧集",t:"观点",p:159,r:22},
+        {n:"懒人追剧",c:"七七的智能推荐越来越懂我了，每次打开都是我想看的类型，太懂了吧！",t:"好评",p:121,r:5},
+        {n:"剧本爱好者",c:"长风渡的编剧很厉害，把原作中有些扁平化的配角改得立体了很多",t:"讨论",p:176,r:9},
+        {n:"巴黎留子",c:"在国外用七七追剧也不卡，每次更新第一时间看到，一点没有延迟的感觉",t:"好评",p:243,r:15},
+        {n:"古装颜值控",c:"梦华录的服化道直接封神，刘亦菲的陈晓的古装扮相真是内娱天花板",t:"热议",p:987,r:73},
+        {n:"深夜emo人",c:"看完漫长的季节最后一集沉默了好久，王响那句“往前看，别回头”破防了",t:"观点",p:754,r:51},
+        {n:"逻辑控",c:"三体里科学边界的那些理论居然都能自洽，编剧的理科功底真的不错",t:"理性",p:316,r:14},
+        {n:"追剧打卡机",c:"坚持每天在七七打卡追剧已经一个月了，界面简洁没有广告，体验满分",t:"好评",p:143,r:7},
+        {n:"剧集野生菌",c:"希望七七能推进一下神仙鬼怪类剧集扩充，最近好想看聊斋新编",t:"建议",p:89,r:3},
+        {n:"旅居大理的人",c:"作为本地人看《去有风的地方》既骄傲又想笑，拍得太美了，但村口那棵大树不是那里",t:"热议",p:389,r:27},
+        {n:"纪录片爱好者",c:"什么时候能多一些高分纪录片资源啊，舌尖3、蓝色星球之类的",t:"建议",p:67,r:4},
+        {n:"原著粉一枚",c:"三体电视剧的古筝行动让我满意了，比想象中还要震撼，特效是真花钱了",t:"精彩",p:521,r:39},
+        {n:"暖心剧迷",c:"每次心情不好就来七七看一点治愈剧，去有风的地方已经看了四遍了",t:"好评",p:284,r:16},
+        {n:"强迫症患者",c:"希望播放页能增加一个倍速记忆功能，我习惯1.5倍速看，每次都要设置太麻烦了",t:"建议",p:74,r:2},
+        {n:"周末宅家派",c:"周末一天在七七刷完了长风渡最新更新，这个平台真的太适合宅人的我了",t:"热门",p:193,r:10},
+        {n:"免费剧集猎人",c:"找了好久终于找到一家免费高清无广告的看剧网站，七七加油不要变！",t:"热议",p:458,r:36}
+    ];
+    // 生成近30天随机时间，排序
+    var now = new Date();
+    comments.forEach(function(c) {
+        var daysAgo = Math.floor(Math.random() * 30);
+        var hoursAgo = Math.floor(Math.random() * 24);
+        var minsAgo = Math.floor(Math.random() * 60);
+        var dt = new Date(now.getTime() - (daysAgo * 24 * 60 * 60 * 1000) - (hoursAgo * 60 * 60 * 1000) - (minsAgo * 60 * 1000));
+        c.time = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0') + ' ' + String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
+        c.color = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+    });
+    comments.sort(function(a, b) { return b.time.localeCompare(a.time); });
+    var list = document.getElementById('commentList');
+    if (list) {
+        comments.forEach(function(c) {
+            var item = document.createElement('div');
+            item.className = 'comment-item';
+            item.innerHTML = '<div class="comment-head">' +
+                '<div class="comment-avatar" style="background:' + c.color + '">' + c.n.slice(0, 1) + '</div>' +
+                '<span class="comment-nick">' + c.n + '</span>' +
+                '<span class="comment-time">' + c.time + '</span>' +
+                '</div>' +
+                '<div class="comment-tag"><i class="fa-solid fa-tag"></i>' + c.t + '</div>' +
+                '<div class="comment-body">' + c.c + '</div>' +
+                '<div class="comment-actions">' +
+                '<span><i class="fa-regular fa-comment"></i>回复</span>' +
+                '<span><i class="fa-solid fa-thumbs-up"></i>' + c.p + '</span>' +
+                '<span><i class="fa-regular fa-comment-dots"></i>' + c.r + '</span>' +
+                '</div>';
+            list.appendChild(item);
+        });
+        var hint = document.querySelector('.comment-more-hint');
+        if (hint) { list.insertBefore(hint, list.firstChild); }
+    }
+})();
+</script>
+<!-- ========== 结构化数据 SEO ========== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "《狂飙》中安欣与高启强的人物设计有何深意？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "安欣代表制度层面的正义坚守，高启强呈现底层人物在欲望中迷失的曲线。两人从相识到对立映射了社会变革中人性的复杂。张译与张颂文的表演让角色突破脸谱化。这段正邪对决成为国产犯罪剧代表作。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "《漫长的季节》为何用三条时间线叙事？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1997、1998和2016三条线并行，通过角色命运串联案件真相。导演辛爽用色调音乐区分时期，让观众在跳转中快速定位。三线汇聚于2016年完成情感与悬疑双重闭环。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "87版《红楼梦》选角有什么幕后故事？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "剧组历时一年全国海选，欧阳奋强因气质贴近贾宝玉被选中，陈晓旭自荐信和诗打动导演，邓婕用眼神征服评委。剧组还开设培训班学习琴棋书画。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "《三体》电视剧在还原科幻场景时遇到哪些挑战？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "聘请天体物理学家做顾问，古筝行动用实拍加CG打磨数月，三体游戏视觉风格四轮推翻重做，红岸基地实景2000平方米，筹备近五年特效镜头超2000个。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "《梦华录》中赵盼儿的茶艺表演有历史原型吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "茶百戏是真实存在的宋代茶艺绝活，剧组请非遗传承人章志峰担任顾问，道具参考《茶录》《大观茶论》，场景借鉴刘松年《撵茶图》，带动非遗文化关注。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "《去有风的地方》为何选在大理拍摄？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "大理苍山洱海和古镇营造治愈氛围，实景拍摄117天深入当地非遗，刘亦菲角色小院灵感来自大理凤阳邑村，播出后带动大理旅游热度上涨200%。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "好看的电影网-精选热播剧集",
+  "description": "每日推荐高分热播剧集，覆盖古装、科幻、悬疑、都市等多种类型，高清流畅在线观看。",
+  "publisher": {"@type": "Organization", "name": "七七影院"},
+  "contentUrl": "https://www.7777film.com/video",
+  "video": [
+    {"@type": "Video", "name": "长风渡", "description": "顾九思与柳玉茹的成长故事", "thumbnailUrl": "https://www.7777film.com/video/changfengdu.jpg", "duration": "PT45M"},
+    {"@type": "Video", "name": "三体", "description": "刘慈欣科幻巨著影视化", "thumbnailUrl": "https://www.7777film.com/video/santi.jpg", "duration": "PT50M"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "好看的电影网-精选剧集资讯",
+  "description": "追踪影视行业动态，发布最新剧集消息与深度解读。",
+  "author": {"@type": "Organization", "name": "七七影院编辑部"},
+  "publisher": {"@type": "Organization", "name": "七七影院"},
+  "datePublished": "2026-06-15",
+  "dateModified": "2026-06-15"
+}
+</script>
+</body>
+</html>
